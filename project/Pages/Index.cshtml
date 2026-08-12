@@ -1,0 +1,316 @@
+﻿@page
+@model DateProposalApp.Pages.IndexModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Special Invitation for My Baby</title>
+    <style>
+            * {
+                box-sizing: border-box;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            }
+
+            body {
+                background-color: #dce4ee;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                margin: 0;
+                padding: 20px;
+            }
+
+            .card {
+                background: #fff0f3;
+                border-radius: 28px;
+                padding: 40px 32px;
+                width: 100%;
+                max-width: 420px;
+                text-align: center;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+                position: relative;
+                display: none;
+                animation: fadeIn 0.3s ease-in-out;
+            }
+
+                .card.active {
+                    display: block;
+                }
+
+            @@keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.96);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+
+            .avatar {
+                width: 110px;
+                height: 110px;
+                border-radius: 22px;
+                object-fit: cover;
+                margin-bottom: 20px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+
+            h2 {
+                color: #4a151b;
+                font-size: 1.6rem;
+                font-weight: 700;
+                margin-bottom: 12px;
+                line-height: 1.3;
+            }
+
+            p {
+                color: #8c424e;
+                font-size: 0.95rem;
+                margin-bottom: 24px;
+                line-height: 1.5;
+            }
+
+            .btn-pink {
+                background-color: #ff4d6d;
+                color: white;
+                border: none;
+                padding: 13px 30px;
+                border-radius: 25px;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                box-shadow: 0 4px 12px rgba(255, 77, 109, 0.3);
+            }
+
+                .btn-pink:hover {
+                    background-color: #e63956;
+                    transform: translateY(-1px);
+                }
+
+            .btn-no {
+                background-color: #a29bfe;
+                color: white;
+                border: none;
+                padding: 8px 20px;
+                border-radius: 16px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                position: absolute;
+                cursor: pointer;
+                transition: transform 0.15s ease;
+                box-shadow: 0 2px 8px rgba(162, 155, 254, 0.4);
+            }
+
+            .form-group {
+                text-align: left;
+                margin-bottom: 20px;
+            }
+
+            label {
+                display: block;
+                color: #5c1d24;
+                font-weight: 600;
+                font-size: 0.85rem;
+                margin-bottom: 8px;
+            }
+
+            input[type="date"], select {
+                width: 100%;
+                padding: 12px 14px;
+                border: 1px solid #ffccd5;
+                border-radius: 14px;
+                font-size: 0.95rem;
+                outline: none;
+                background: white;
+                color: #4a151b;
+            }
+
+            .grid-options {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                margin-bottom: 24px;
+            }
+
+            .grid-item {
+                background: white;
+                border: 2px solid #ffccd5;
+                border-radius: 18px;
+                padding: 16px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                color: #5c1d24;
+                font-weight: 600;
+            }
+
+                .grid-item:hover, .grid-item.selected {
+                    border-color: #ff4d6d;
+                    background-color: #fff0f5;
+                    transform: translateY(-2px);
+                }
+
+                .grid-item span {
+                    display: block;
+                    font-size: 1.8rem;
+                    margin-bottom: 6px;
+                }
+
+            .fee-box {
+                background: #ffffff;
+                border-radius: 18px;
+                padding: 18px 20px;
+                margin-bottom: 24px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            }
+    </style>
+</head>
+<body>
+
+    <!-- CARD 1: Proposal -->
+    <div class="card active" id="card1">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=300" class="avatar" alt="Cute Dog">
+        <h2>🌸 Will you go on a date with me, Neutron? 🌸</h2>
+        <div style="margin-top: 35px; min-height: 50px;">
+            <button class="btn-pink" onclick="nextCard(2)">YES ♥</button>
+            <button class="btn-no" id="noBtn" onmouseover="moveNoButton()">no 🌸</button>
+        </div>
+    </div>
+
+    <!-- CARD 2: Reaction -->
+    <div class="card" id="card2">
+        <div style="font-size: 3.5rem; margin-bottom: 10px;">🧈</div>
+        <h2>WAIT YOU ACTUALLY SAID YES?? 😭</h2>
+        <p>OOhh my my my 😭</p>
+        <button class="btn-pink" onclick="nextCard(3)">okay okay! →</button>
+    </div>
+
+    <!-- CARD 3: Date & Time Picker -->
+    <div class="card" id="card3">
+        <div style="font-size: 2.5rem; margin-bottom: 10px;">📅🐾</div>
+        <h2>So... when are you free?</h2>
+
+        <div class="form-group">
+            <label>Pick a Day 🗓️ (Available from Aug 24, 2026)</label>
+            <!-- Strictly restricts selection prior to August 24, 2026 -->
+            <input type="date" id="datePicker" min="2026-08-24" value="2026-08-24">
+        </div>
+
+        <div class="form-group">
+            <label>What Time? ⏰</label>
+            <select id="timePicker">
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="1:30 PM">1:30 PM</option>
+                <option value="4:30 PM" selected>4:30 PM</option>
+                <option value="6:00 PM">6:00 PM</option>
+                <option value="7:30 PM">7:30 PM</option>
+            </select>
+        </div>
+
+        <button class="btn-pink" onclick="nextCard(4)">set the date! ♥</button>
+    </div>
+
+    <!-- CARD 4: Food Preference -->
+    <div class="card" id="card4">
+        <h2>What are we feeling? 🍽️✨</h2>
+        
+        <div class="grid-options">
+            <div class="grid-item" onclick="selectFood(this, 'Pizza')"><span>🍕</span>Pizza</div>
+            <div class="grid-item selected" onclick="selectFood(this, 'Sushi')"><span>🍣</span>Sushi</div>
+            <div class="grid-item" onclick="selectFood(this, 'Burgers')"><span>🍔</span>Burgers</div>
+            <div class="grid-item" onclick="selectFood(this, 'Tacos')"><span>🌮</span>Tacos</div>
+        </div>
+        <button class="btn-pink" onclick="nextCard(5)">Confirm Choice ✨</button>
+    </div>
+
+    <!-- CARD 5: Note from Neutron -->
+    <div class="card" id="card5">
+        <h2>Glad you didn't say no. Be ready then, Proton is coming to get you my Bubaaa 🚗</h2>
+        <p>Happy Happy Happy ♥♥♥♥♥</p>
+        <button class="btn-pink" onclick="nextCard(6)">ok I accept 🥰</button>
+    </div>
+
+    <!-- CARD 6: Transaction & Email Trigger -->
+    <div class="card" id="card6">
+        <div style="font-size: 2.5rem; margin-bottom: 10px;">💳</div>
+        <h2>one small fee</h2>
+        <p>to confirm your acceptance of this date, please complete the following transaction. totally normal. everyone does this.</p>
+
+        <div class="fee-box">
+            <div style="text-align:left;">
+                <strong style="color:#5c1d24; font-size:1rem;">Date Agreement™</strong><br>
+                <small style="color:#8c424e;">one-time fee • non-refundable</small>
+            </div>
+            <div style="font-weight:bold; color:#5c1d24; font-size:1.25rem;">Just 143</div>
+        </div>
+
+        <button class="btn-pink" id="confirmBtn" onclick="sendConfirmationEmail()">Just say I love you & confirm 💖</button>
+    </div>
+
+    <script>
+            let chosenFood = "Sushi";
+
+            function nextCard(step) {
+                document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+                document.getElementById('card' + step).classList.add('active');
+            }
+
+            function moveNoButton() {
+                const btn = document.getElementById('noBtn');
+                const x = Math.floor(Math.random() * 220) - 110;
+                const y = Math.floor(Math.random() * 180) - 90;
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+            }
+
+            function selectFood(element, foodName) {
+                document.querySelectorAll('.grid-item').forEach(i => i.classList.remove('selected'));
+                element.classList.add('selected');
+                chosenFood = foodName;
+            }
+
+            async function sendConfirmationEmail() {
+                const btn = document.getElementById('confirmBtn');
+                btn.innerText = "Confirming...";
+                btn.disabled = true;
+
+                const payload = {
+                    selectedDate: document.getElementById('datePicker').value,
+                    selectedTime: document.getElementById('timePicker').value,
+                    selectedFood: chosenFood
+                };
+
+                try { 
+                    const response = await fetch('/Index?handler=SendEmail', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+
+                    if (result.success) {
+                        alert('Date confirmed! Confirmation email sent to sujatapatil027@gmail.com ❤️');
+                    } else {
+                        alert('Date confirmed! (Server note: ' + result.message + ')');
+                    }
+                } catch (err) {
+                    alert('Date confirmed! ❤️');
+                } finally {
+                    btn.innerText = "pay 10K & confirm 💖";
+                    btn.disabled = false;
+                }
+            }
+    </script>
+</body>
+</html>

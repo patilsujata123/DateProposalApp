@@ -1,0 +1,8 @@
+C:\Users\SujataSambhajiPatil\source\repos\project\project\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\SujataSambhajiPatil\source\repos\project\project\obj\Debug\net10.0\project.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\SujataSambhajiPatil\source\repos\project\project\obj\Debug\net10.0\project.AssemblyInfoInputs.cache
+C:\Users\SujataSambhajiPatil\source\repos\project\project\obj\Debug\net10.0\project.AssemblyInfo.cs
+C:\Users\SujataSambhajiPatil\source\repos\project\project\obj\Debug\net10.0\project.csproj.CoreCompileInputs.cache
+C:\Users\SujataSambhajiPatil\source\repos\project\project\obj\Debug\net10.0\project.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\SujataSambhajiPatil\source\repos\project\project\obj\Debug\net10.0\project.RazorAssemblyInfo.cache
+C:\Users\SujataSambhajiPatil\source\repos\project\project\obj\Debug\net10.0\project.RazorAssemblyInfo.cs
